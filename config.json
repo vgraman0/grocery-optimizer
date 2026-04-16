@@ -1,3 +1,4 @@
 {
-  "site_repo": "/Users/vishalraman/repos/grocery-optimizer-site"
+  "site_repo": "/Users/vishalraman/repos/grocery-optimizer-site",
+  "requests_csv_url": "https://docs.google.com/spreadsheets/d/e/2PACX-1vQTfkg2jHiOK7fLNDFntrp1Nfd1eXfscRa3OMfsNYkr_NJjFeGppvdvhWBAEcPNtWwFf_FHGAKAge2r/pub?gid=2141031752&single=true&output=csv"
 }

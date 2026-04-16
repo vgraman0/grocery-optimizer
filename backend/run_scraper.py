@@ -10,12 +10,16 @@ Run:    python -m backend.run_scraper
 from __future__ import annotations
 
 import asyncio
+import csv
+import io
 import json
 import logging
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Awaitable, Callable
+
+import httpx
 
 from backend import fetch_hmart, fetch_instacart, rerank, units
 from backend.stores import STORES, STORES_BY_ID
@@ -68,6 +72,38 @@ async def _fetch_one(item_key: str, query: str, store_id: str) -> tuple[str, str
     return item_key, store_id, ranked
 
 
+def _import_requests(cfg: dict, items_cfg: list[dict]) -> list[dict]:
+    """Fetch the Google Sheet CSV of requested items, merge new ones into items_cfg."""
+    csv_url = cfg.get("requests_csv_url")
+    if not csv_url:
+        return items_cfg
+    try:
+        r = httpx.get(csv_url, follow_redirects=True, timeout=15.0)
+        r.raise_for_status()
+    except Exception as e:
+        log.warning("failed to fetch requests CSV: %s", e)
+        return items_cfg
+    existing_keys = {entry["key"] for entry in items_cfg}
+    reader = csv.reader(io.StringIO(r.text))
+    next(reader, None)  # skip header (Timestamp, Item name)
+    added = []
+    for row in reader:
+        if len(row) < 2:
+            continue
+        raw = row[1].strip().lower()
+        if not raw or raw in existing_keys:
+            continue
+        items_cfg.append({"key": raw, "queries": [raw]})
+        existing_keys.add(raw)
+        added.append(raw)
+    if added:
+        ITEMS_PATH.write_text(json.dumps(items_cfg, indent=2) + "\n")
+        log.info("imported %d new items from requests: %s", len(added), ", ".join(added))
+    else:
+        log.info("no new item requests to import")
+    return items_cfg
+
+
 async def run() -> int:
     if not CONFIG_PATH.exists():
         log.error("config.json not found at %s", CONFIG_PATH)
@@ -83,6 +119,7 @@ async def run() -> int:
         return 2
 
     items_cfg = json.loads(ITEMS_PATH.read_text())
+    items_cfg = _import_requests(cfg, items_cfg)
     store_ids = [s.id for s in STORES]
     expected_total = len(items_cfg) * len(store_ids)
 
