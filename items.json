@@ -1,0 +1,17 @@
+[
+  {"key": "milk",     "queries": ["milk"]},
+  {"key": "eggs",     "queries": ["eggs"]},
+  {"key": "bread",    "queries": ["bread"]},
+  {"key": "bananas",  "queries": ["banana"]},
+  {"key": "tomato",   "queries": ["tomato"]},
+  {"key": "rice",     "queries": ["rice"]},
+  {"key": "chicken",  "queries": ["chicken breast"]},
+  {"key": "onion",    "queries": ["onion"]},
+  {"key": "potato",   "queries": ["potato"]},
+  {"key": "butter",   "queries": ["butter"]},
+  {"key": "cheese",   "queries": ["cheese"]},
+  {"key": "yogurt",   "queries": ["yogurt"]},
+  {"key": "pasta",    "queries": ["pasta"]},
+  {"key": "kimchi",   "queries": ["kimchi"]},
+  {"key": "tofu",     "queries": ["tofu"]}
+]
