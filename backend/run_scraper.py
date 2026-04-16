@@ -39,7 +39,8 @@ Fetcher = Callable[[str, str], Awaitable[list[dict]]]
 FETCHERS: dict[str, Fetcher] = {
     "westside": fetch_instacart.fetch,
     "morton":   fetch_instacart.fetch,
-    "hmart":    fetch_hmart.fetch,
+    "hmart":       fetch_hmart.fetch,
+    "duane_reade": fetch_instacart.fetch,
 }
 
 # Minimum fraction of (item × store) pairs that must return non-empty results

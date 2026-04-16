@@ -1,4 +1,4 @@
-"""Hardcoded store metadata for the three Columbia-area stores."""
+"""Hardcoded store metadata for Columbia-area stores."""
 
 from __future__ import annotations
 
@@ -39,6 +39,13 @@ STORES: list[Store] = [
         lat=40.8050,
         lon=-73.9668,
         search_url_template="https://www.instacart.com/store/h-mart/search?k={q}",
+    ),
+    Store(
+        id="duane_reade",
+        name="Duane Reade",
+        lat=40.8030,
+        lon=-73.9654,
+        search_url_template="https://www.instacart.com/store/duane-reade/search?k={q}",
     ),
 ]
 
